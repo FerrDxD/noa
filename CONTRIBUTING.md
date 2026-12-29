@@ -1,99 +1,101 @@
 # Contributing to noa
 
-Terima kasih sudah membantu. Repo ini kecil dengan beberapa permukaan yang
-berpasangan: folder `skills/` sebagai sumber kebenaran, CLI npm `bin/noa.js`,
-installer Python `scripts/install.py`, command slash di `.opencode/commands/`,
-dan paket npm-nya. Perubahan di satu sisi biasanya butuh penyesuaian di sisi
-lainnya.
+Thanks for helping. This is a small repo with a few coupled surfaces: the
+`skills/` folders as source of truth, the npm CLI in `bin/noa.js`, the Python
+installer in `scripts/install.py`, the slash commands in `.opencode/commands/`,
+and the npm package itself. A change in one usually needs a matching change
+in another.
 
-## Sebelum mulai
+## Before you start
 
-- Node.js ≥ 18 untuk `bin/noa.js` dan npm; Python 3 (stdlib saja) untuk
-  script bundel skill dan `scripts/install.py`.
-- Tidak ada dependensi runtime, tidak ada build step.
-- Kerjakan dari clone; `main` adalah branch default.
-- **Commit identity:** biarkan git config global yang berlaku. Jangan set
-  `user.name`/`user.email` lokal repo — commit dengan email yang tidak
-  terhubung ke akun GitHub tidak teratribusi.
-- Baca `AGENTS.md` — konvensi repo ini mengikat semua perubahan.
+- Node.js ≥ 18 for `bin/noa.js` and npm; Python 3 (stdlib only) for the
+  bundled skill scripts and `scripts/install.py`.
+- No runtime dependencies, no build step.
+- Work from a clone; keep `main` as the default branch.
+- **Commit identity:** let the global git config apply. Do not set a
+  repo-local `user.name` / `user.email` — commits made with an unlinked
+  email are not attributed to the GitHub account and disappear from the
+  contributors list.
+- Read `AGENTS.md` — this repo's conventions bind every change. (Skill
+  instructions in this repo are written in Indonesian; see below.)
 
-## Di mana apa tinggal
+## Where things live
 
-| Path | Ubah saat |
+| Path | Change it when |
 |---|---|
-| `skills/noa-*/SKILL.md` | Alur kerja, aturan, self-check skill. Sumber kebenaran. |
-| `skills/noa-*/templates/`, `skills/noa-*/scripts/` | Template dan script bundel milik skill itu. |
-| `.opencode/commands/noa-*.md` | Command slash (frontmatter `description` + prompt `$ARGUMENTS`). |
-| `bin/noa.js` | Perilaku CLI npm (`noa install`/`uninstall`) dan tabel tujuan platform. |
-| `scripts/install.py` | Installer Python multi-platform (cermin `bin/noa.js`). |
-| `scripts/sync.ps1` | Sync PowerShell khusus OpenCode + delegasi multi-target. |
-| `package.json` | Nama/versi paket npm, `files`, `bin`. |
-| `evals/` | Fixture, run, dan catatan dampak per skill. Canon fixture **jangan diubah untuk memudahkan hasil**. |
-| `references/` | Hanya materi yang dipakai lebih dari satu skill. |
-| `README.md` | Instruksi install dan gambaran repo untuk pengguna. |
+| `skills/noa-*/SKILL.md` | The workflow, rules, and self-check of a skill. Source of truth. |
+| `skills/noa-*/templates/`, `skills/noa-*/scripts/` | Templates and bundled scripts belonging to that skill. |
+| `.opencode/commands/noa-*.md` | Slash commands (frontmatter `description` + `$ARGUMENTS` prompt). |
+| `bin/noa.js` | npm CLI behavior (`noa install`/`uninstall`) and the platform destination table. |
+| `scripts/install.py` | The multi-platform Python installer (mirror of `bin/noa.js`). |
+| `scripts/sync.ps1` | PowerShell sync for OpenCode, plus multi-target delegation. |
+| `package.json` | npm package name/version, `files`, `bin`. |
+| `evals/` | Fixtures, runs, and per-skill impact notes. **Never modify fixture canon to make results easier.** |
+| `references/` | Only material used by more than one skill. |
+| `README.md` | User-facing install instructions and repo overview. |
 
-## Aturan authoring skill
+## Skill authoring rules
 
-- Satu skill = satu folder di `skills/`; `name` di frontmatter sama dengan
-  nama folder, dan semua skill berawalan `noa-`.
-- `description` dimulai dengan "Use when...", menyebut trigger/gejala, dan
-  panjangnya 1–1024 karakter. Jangan merangkum alur kerja di deskripsi —
-  agent akan mengikutinya dari deskripsi alih-alih membaca skill-nya.
-- Jika `description` mengandung `: `, pakai folded scalar (`>-`) atau tanda
-  kutip. Description tanpa kutip yang mengandung `:` bisa gagal parse YAML
-  dan skill-nya dilewati diam-diam oleh loader.
-- Instruksi skill berbahasa Indonesia, dengan istilah teknis secukupnya.
-  Prosa contoh/eval mengikuti bahasa naskah.
-- Template dan file pendukung tinggal di dalam folder skill-nya
-  (`templates/`, `scripts/`), bukan di root.
-- Jaga `SKILL.md` di bawah ~500 baris. Detail besar pindah ke file terpisah
-  yang dirujuk relatif dari skill.
-- Script bundel adalah black box: skill menginstruksikan menjalankannya
-  (dengan `--help` dulu bila perlu), bukan membaca source-nya ke konteks.
-- Jangan menjalankan `scripts/sync.ps1` tanpa persetujuan eksplisit —
-  repo ini sumber kebenaran, folder aktif hanyalah salinan.
+- One skill = one folder in `skills/`; the frontmatter `name` matches the
+  folder name, and every skill is prefixed `noa-`.
+- `description` starts with "Use when...", names its triggers/symptoms, and
+  is 1–1024 characters. Do not summarize the workflow in the description —
+  agents follow the summary instead of reading the skill.
+- If `description` contains `: `, use a folded scalar (`>-`) or quotes. An
+  unquoted description containing a colon can fail YAML parsing and the
+  skill gets silently skipped by loaders.
+- Skill instructions in this repo are written in Indonesian, with technical
+  terms as needed. Example/eval prose follows the language of the manuscript.
+- Templates and supporting files live inside the skill's own folder
+  (`templates/`, `scripts/`), not at the repo root.
+- Keep `SKILL.md` under ~500 lines. Move large detail into separate files
+  referenced by relative path from the skill.
+- Bundled scripts are black boxes: the skill instructs running them (with
+  `--help` first if needed) rather than reading their source into context.
+- Never run `scripts/sync.ps1` without explicit approval — this repo is the
+  source of truth; the synced folders are only copies.
 
 ## Versioning
 
-Saat isi skill atau perilaku installer berubah, naikkan versi paket npm
-secara serentak:
+When skill content or installer behavior changes, bump the package version
+in lockstep:
 
-- `package.json` → `version` (`npm version patch|minor|major` sekalian
-  membuat commit + tag)
-- Tag git `vX.Y.Z` yang sama dengan versi paket
+- `package.json` → `version` (`npm version patch|minor|major` also makes
+  the commit + tag)
+- Git tag `vX.Y.Z` matching the package version
 
-Publish npm adalah proses manual dua langkah (bypass token hanya bisa
-*stage*; promosi butuh approval 2FA):
+Publishing to npm is a manual two-step process (bypass tokens can only
+*stage*; promotion needs a 2FA approval):
 
 ```bash
-npm publish --access public   # token granular bypass-2FA (env NPM_TOKEN)
-npm stage approve <stage-id>  # atau lewat tab Staged Packages di npmjs.com
+npm publish --access public   # granular bypass-2FA token (env NPM_TOKEN)
+npm stage approve <stage-id>  # or the Staged Packages tab on npmjs.com
 ```
 
-## Checks sebelum membuka PR
+## Checks before opening a PR
 
 ```bash
-node --check bin/noa.js        # CLI bersih sintaks
-npm pack --dry-run             # isi paket ramping; evals/ tidak ikut
+node --check bin/noa.js        # CLI syntax is clean
+npm pack --dry-run             # package stays lean; evals/ stays out
 python scripts/install.py --target all --dry-run
-git diff --check               # tidak ada whitespace error
+git diff --check               # no whitespace errors
 ```
 
-Plus: jalankan test bundel skill yang berubah, mis.
-`python skills/noa-split-manuscript/scripts/test-edge-cases.py`, uji skill
-baru dengan fixture di `evals/` (lihat `evals/README.md`), dan pastikan
-tidak ada artefak terlarang yang ikut ter-commit (`node_modules/`, `*.tgz`,
+Also run the bundled tests of any skill you touched, e.g.
+`python skills/noa-split-manuscript/scripts/test-edge-cases.py`; test new
+skills against the fixtures in `evals/` (see `evals/README.md`); and make
+sure no forbidden artifacts are committed (`node_modules/`, `*.tgz`,
 `.npmrc`, `.env`, `__pycache__/`).
 
-## Commits dan PR
+## Commits and PRs
 
-- Pakai Conventional Commits: `feat:`, `fix:`, `docs:`, `chore:`,
-  `refactor:`, `test:`. Satu perubahan logis per commit.
-- Jangan rewrite atau force-push `main` tanpa persetujuan eksplisit.
-- Di deskripsi PR, sebutkan permukaan yang terpengaruh (skill apa,
-  platform apa) dan checks yang sudah dijalankan.
+- Use Conventional Commits: `feat:`, `fix:`, `docs:`, `chore:`, `refactor:`,
+  `test:`. One logical change per commit.
+- Do not rewrite or force-push `main` without explicit approval.
+- In the PR description, name the affected surface (which skill, which
+  platform) and the checks you ran.
 
 ## License
 
-Dengan berkontribusi kamu setuju perubahanmu dilisensikan di bawah
-Apache 2.0. Lihat `LICENSE`.
+By contributing you agree that your changes are licensed under Apache 2.0.
+See `LICENSE`.

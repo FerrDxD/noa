@@ -1,30 +1,32 @@
 # noa
 
-NOA — Novel cO-Author: **delapan skill** untuk co-writing novel bersama AI
-agent, dari naskah mentah sampai adegan jadi — konversi format, intake
-multi-file, pembangunan Session State, desain karakter, dialog, sampai
-melanjutkan cerita dengan disiplin canon.
+NOA — Novel cO-Author: **eight skills** for co-writing novels with an AI
+agent, from raw manuscript to finished scene — format conversion, multi-file
+intake, Session State building, character design, dialogue, and continuing the
+story under canon discipline.
 
-Semua skill memakai format terbuka Agent Skills (`SKILL.md`) dan terpasang di
-OpenCode, Claude Code, Codex, dan Antigravity lewat satu installer yang sama.
+Every skill uses the open Agent Skills format (`SKILL.md`) and installs into
+OpenCode, Claude Code, Codex, and Antigravity through one shared installer.
 
-## Quick start — semua agent
+## Quick start — any agent
 
-Butuh Node.js ≥ 18. Install paketnya sekali, lalu salin skill ke agent kamu:
+Requires Node.js ≥ 18. Install the package once, then copy the skills to
+your agent:
 
 ```bash
 npm i -g @ferrdxd/noa
-noa install                 # semua platform, global
-noa install claude codex    # platform tertentu saja
-noa install --scope project # di dalam proyek saat ini
-noa uninstall               # cabut skill NOA dari platform
+noa install                 # all platforms, global
+noa install claude codex    # specific platforms only
+noa install --scope project # into the current project
+noa uninstall               # remove the NOA skills
 ```
 
-`noa install` hanya menyalin; ia tidak menjalankan kode apa pun dari
-naskahmu. Setelah install, restart sesi agent (atau `/skills reload` di
-Antigravity CLI) agar skill baru terbaca.
+`noa install` only copies files; it never executes anything from your
+manuscript. Restart your agent session afterwards (or run `/skills reload`
+in Antigravity CLI) so the new skills are picked up.
 
-Alternatif dari clone repo ini memakai installer Python (stdlib saja):
+Alternative from a clone of this repo, using the Python installer
+(stdlib only):
 
 ```bash
 python scripts/install.py --target all
@@ -39,8 +41,8 @@ python scripts/install.py --target all --scope project
 npm i -g @ferrdxd/noa && noa install opencode
 ```
 
-Skill masuk ke `~/.config/opencode/skills/` dan command slash
-(`/noa-build-state`, `/noa-dialogue`, dst) ke `~/.config/opencode/commands/`.
+Skills land in `~/.config/opencode/skills/` and the slash commands
+(`/noa-build-state`, `/noa-dialogue`, etc.) in `~/.config/opencode/commands/`.
 
 ### Claude Code
 
@@ -48,7 +50,7 @@ Skill masuk ke `~/.config/opencode/skills/` dan command slash
 npm i -g @ferrdxd/noa && noa install claude
 ```
 
-Skill masuk ke `~/.claude/skills/`, command slash ke `~/.claude/commands/`.
+Skills land in `~/.claude/skills/`, slash commands in `~/.claude/commands/`.
 
 ### Codex
 
@@ -56,9 +58,9 @@ Skill masuk ke `~/.claude/skills/`, command slash ke `~/.claude/commands/`.
 npm i -g @ferrdxd/noa && noa install codex
 ```
 
-Skill masuk ke `~/.agents/skills/` dan dipanggil dengan menyebutnya di
-prompt, misalnya `$noa-dialogue`. Level proyek: `.agents/skills/` (dibaca
-Codex dari folder kerja sampai root repo).
+Skills land in `~/.agents/skills/` and are invoked by mentioning them in the
+prompt, e.g. `$noa-dialogue`. Project scope: `.agents/skills/` (Codex scans
+it from the working directory up to the repo root).
 
 ### Antigravity
 
@@ -66,48 +68,53 @@ Codex dari folder kerja sampai root repo).
 npm i -g @ferrdxd/noa && noa install antigravity
 ```
 
-Skill masuk ke `~/.gemini/config/skills/` (prioritas resmi Antigravity) dan
-otomatis menjadi slash command `/noa-dialogue` dst. Level proyek berbagi
-folder `.agents/skills/` dengan Codex.
+Skills land in `~/.gemini/config/skills/` (Antigravity's preferred personal
+location) and automatically become slash commands (`/noa-dialogue`, etc.).
+Project scope shares `.agents/skills/` with Codex.
 
 ## Manual install
 
-Salin folder `skills/noa-*/` ke direktori skills agent kamu:
+Copy each `skills/noa-*/` folder into your agent's skills directory:
 
-| Agent | Global | Proyek |
+| Agent | Global | Project |
 |---|---|---|
 | OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` |
 
-Detail dan opsi installer: [INSTALL.md](INSTALL.md).
+Details and installer options: [INSTALL.md](INSTALL.md).
 
 ## Requirements
 
-- Node.js ≥ 18 untuk paket npm dan CLI `noa`; Python 3 (stdlib saja) untuk
-  script bundel di dalam skill (`noa-build-state`, `noa-docs-to-md`,
-  `noa-split-manuscript`) dan untuk `scripts/install.py`.
-- Tidak ada dependensi runtime, tidak ada network access saat skill berjalan,
-  dan tidak ada postinstall script. Naskah adalah satu-satunya sumber
-  kebenaran — skill tidak pernah mengarang canon.
+- Node.js ≥ 18 for the npm package and the `noa` CLI; Python 3 (stdlib only)
+  for the bundled skill scripts (`noa-build-state`, `noa-docs-to-md`,
+  `noa-split-manuscript`) and for `scripts/install.py`.
+- No runtime dependencies, no network access while a skill runs, and no
+  postinstall script. The manuscript is the only source of truth — skills
+  never invent canon.
 
-## Skill yang ada
+## Skills
 
-| Skill | Fungsi |
+| Skill | What it does |
 |---|---|
-| `noa-docs-to-md` | Mengubah naskah `.docx`/`.doc` menjadi `.md` setia isi (skrip bundel, tanpa instalasi); `.doc` lama ditolak. |
-| `noa-manuscript-intake` | Menyiapkan naskah multi-file: urutkan, hitung kata, tolak file >30k, hasilkan manifest (peta struktur, audit isi, rencana baca bertahap, dua format output). |
-| `noa-split-manuscript` | Memecah naskah `.md` >30k kata di batas scene/bab menjadi bagian ≤30k, setia isi (skrip bundel, verifikasi 1:1 otomatis). |
-| `noa-build-state` | Membangun Session State dari naskah: ledger per file lalu merge akumulatif 1..N, supaya canon tidak hanya terbaca dari bagian akhir. |
-| `noa-character-design` | Mendesain profil karakter terstruktur: identitas, kepribadian, ciri visual, latar belakang. |
-| `noa-dialogue` | Menulis dan memperbaiki dialog yang konsisten dengan voice, pengetahuan, dan relasi tiap karakter. |
-| `noa-idea-refine` | Memberikan rekomendasi kejadian lanjutan terkira untuk rentang waktu yang ditentukan, berdasarkan session state; output `idea-refine.md`. |
-| `noa-continue-story` | Melanjutkan adegan/bab novel dari naskah + Session State + Scene Brief, dengan disiplin canon, dialog, dan format mobile. |
+| `noa-docs-to-md` | Converts `.docx`/`.doc` manuscripts to faithful `.md` (bundled script, zero installs); legacy binary `.doc` is rejected. |
+| `noa-manuscript-intake` | Prepares multi-file manuscripts: ordering, word counts, >30k rejection, and a manifest (structure map, content audit, staged reading plan, two output formats). |
+| `noa-split-manuscript` | Splits `.md` files over 30k words at scene/chapter boundaries into ≤30k parts, content-faithful (bundled script, automatic 1:1 reassembly check). |
+| `noa-build-state` | Builds the Session State from a manuscript: per-file ledgers merged cumulatively 1..N, so canon never collapses to only the final part. |
+| `noa-character-design` | Designs structured character profiles: identity, personality, visual traits, background. |
+| `noa-dialogue` | Writes and refines dialogue consistent with each character's voice, knowledge state, and relationships. |
+| `noa-idea-refine` | Recommends plausible next-story events for a requested time span, based on the session state; output `idea-refine.md`. |
+| `noa-continue-story` | Continues a scene/chapter from manuscript + Session State + Scene Brief, with canon discipline, dialogue craft, and a mobile-friendly format. |
 
-Urutan alur naskah: `noa-docs-to-md` (format) → `noa-manuscript-intake` (urut + manifest) → jika ada file >30k: `noa-split-manuscript` lalu ulangi intake → `noa-build-state` (bikin session state) → `noa-idea-refine` (rekomendasi lanjutan untuk rentang waktu) → `noa-continue-story` (tulis). `noa-character-design` dan `noa-dialogue` dipakai di sepanjang alur itu.
+Manuscript pipeline order: `noa-docs-to-md` (format) →
+`noa-manuscript-intake` (order + manifest) → if any file exceeds 30k:
+`noa-split-manuscript`, then intake again → `noa-build-state` (make the
+session state) → `noa-idea-refine` (next-event ideas for a time span) →
+`noa-continue-story` (write). `noa-character-design` and `noa-dialogue` run
+throughout.
 
-Setiap skill juga punya command slash di OpenCode/Claude Code:
+Every skill also ships as a slash command in OpenCode/Claude Code:
 `/noa-build-state`, `/noa-character-design`, `/noa-dialogue`,
 `/noa-continue-story`, `/noa-docs-to-md`, `/noa-idea-refine`,
 `/noa-manuscript-intake`, `/noa-split-manuscript`.
@@ -117,33 +124,33 @@ Setiap skill juga punya command slash di OpenCode/Claude Code:
 [![Architecture diagram of FerrDxD/noa](https://gitdiagram.com/FerrDxD/noa/diagram.png)](https://gitdiagram.com/FerrDxD/noa?utm_source=readme&utm_medium=picture)
 
 ```
-skills/noa-*/            delapan skill (SKILL.md + templates/scripts pendukung)
-.opencode/commands/      command slash noa-* (frontmatter description + prompt)
-bin/noa.js               CLI npm: noa install / uninstall (Node, tanpa dependensi)
-scripts/install.py       installer Python multi-platform (alternatif bin/noa.js)
-scripts/sync.ps1         sync PowerShell (OpenCode default; -Targets untuk semua platform)
-references/              materi bersama antar-skill
-evals/                   fixture, run, dan catatan dampak tiap skill
-docs/                    dokumentasi pendukung
-package.json             npm metadata: versi, files, bin
-INSTALL.md               panduan install per platform
-CONTRIBUTING.md          setup, aturan authoring skill, versioning, PR checks
+skills/noa-*/            the eight skills (SKILL.md + templates/scripts)
+.opencode/commands/      noa-* slash commands (description frontmatter + prompt)
+bin/noa.js               npm CLI: noa install / uninstall (Node, zero deps)
+scripts/install.py       multi-platform Python installer (alternative to bin/noa.js)
+scripts/sync.ps1         PowerShell sync (OpenCode default; -Targets for all platforms)
+references/              material shared between skills
+evals/                   fixtures, runs, and per-skill impact notes
+docs/                    supporting documentation
+package.json             npm metadata: version, files, bin
+INSTALL.md               per-platform install guide
+CONTRIBUTING.md          setup, skill authoring rules, versioning, PR checks
 LICENSE                  Apache-2.0
-README.md                panduan ini
+README.md                this file
 ```
 
-## Verifikasi install
+## Verify an install
 
 ```bash
-noa install --home /tmp/noa-test-home     # tulis ke home sementara
-npm pack --dry-run                        # isi paket tetap ramping (tanpa evals/)
+noa install --home /tmp/noa-test-home     # write into a throwaway home
+npm pack --dry-run                        # package stays lean (no evals/)
 ```
 
-Lalu panggil satu skill secara eksplisit di tiap platform (mis. sebut
-`$noa-dialogue` di Codex, `/noa-dialogue` di Antigravity) dan pastikan agent
-memuat isinya. Aturan menambah skill baru ada di [AGENTS.md](AGENTS.md) dan
+Then invoke one skill explicitly on each platform (e.g. `$noa-dialogue` in
+Codex, `/noa-dialogue` in Antigravity) and confirm the agent loads it.
+Rules for adding a new skill live in [AGENTS.md](AGENTS.md) and
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-Apache 2.0. Lihat `LICENSE`.
+Apache 2.0. See `LICENSE`.
