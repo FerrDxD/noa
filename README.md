@@ -132,6 +132,7 @@ Every skill also ships as a slash command in OpenCode/Claude Code:
 ```
 skills/noa-*/            the eight skills (SKILL.md + templates/scripts)
 .opencode/commands/      noa-* slash commands (description frontmatter + prompt)
+.opencode/agents/       noa-flow subagent: coordinates the whole pipeline
 bin/noa.js               npm CLI: noa install / uninstall (Node, zero deps)
 scripts/install.py       multi-platform Python installer (alternative to bin/noa.js)
 scripts/sync.ps1         PowerShell sync (OpenCode default; -Targets for all platforms)

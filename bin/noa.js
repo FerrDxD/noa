@@ -20,6 +20,7 @@ const path = require("path");
 const PKG_ROOT = path.resolve(__dirname, "..");
 const SKILLS_DIR = path.join(PKG_ROOT, "skills");
 const COMMANDS_DIR = path.join(PKG_ROOT, ".opencode", "commands");
+const AGENTS_DIR = path.join(PKG_ROOT, ".opencode", "agents");
 const ALL_TARGETS = ["opencode", "claude", "codex", "antigravity"];
 
 function fail(msg) {
@@ -89,16 +90,22 @@ function commandFiles() {
     .map((f) => path.join(COMMANDS_DIR, f));
 }
 
+function agentFiles() {
+  if (!fs.existsSync(AGENTS_DIR)) return [];
+  return fs.readdirSync(AGENTS_DIR).filter((f) => /^noa-.*\.md$/.test(f)).sort()
+    .map((f) => path.join(AGENTS_DIR, f));
+}
+
 function destinations(target, scope, home, projectDir) {
   if (scope === "global") {
-    if (target === "opencode") return [[target, path.join(home, ".config", "opencode", "skills"), path.join(home, ".config", "opencode", "commands")]];
-    if (target === "claude") return [[target, path.join(home, ".claude", "skills"), path.join(home, ".claude", "commands")]];
-    if (target === "codex") return [[target, path.join(home, ".agents", "skills"), null]];
-    if (target === "antigravity") return [[target, path.join(home, ".gemini", "config", "skills"), null]];
+    if (target === "opencode") return [[target, path.join(home, ".config", "opencode", "skills"), path.join(home, ".config", "opencode", "commands"), path.join(home, ".config", "opencode", "agents")]];
+    if (target === "claude") return [[target, path.join(home, ".claude", "skills"), path.join(home, ".claude", "commands"), path.join(home, ".claude", "agents")]];
+    if (target === "codex") return [[target, path.join(home, ".agents", "skills"), null, null]];
+    if (target === "antigravity") return [[target, path.join(home, ".gemini", "config", "skills"), null, null]];
   } else {
-    if (target === "opencode") return [[target, path.join(projectDir, ".opencode", "skills"), path.join(projectDir, ".opencode", "commands")]];
-    if (target === "claude") return [[target, path.join(projectDir, ".claude", "skills"), path.join(projectDir, ".claude", "commands")]];
-    if (target === "codex" || target === "antigravity") return [[target, path.join(projectDir, ".agents", "skills"), null]];
+    if (target === "opencode") return [[target, path.join(projectDir, ".opencode", "skills"), path.join(projectDir, ".opencode", "commands"), path.join(projectDir, ".opencode", "agents")]];
+    if (target === "claude") return [[target, path.join(projectDir, ".claude", "skills"), path.join(projectDir, ".claude", "commands"), path.join(projectDir, ".claude", "agents")]];
+    if (target === "codex" || target === "antigravity") return [[target, path.join(projectDir, ".agents", "skills"), null, null]];
   }
   fail(`target tidak dikenal: ${target}`);
 }
@@ -134,9 +141,10 @@ function doInstall(opts) {
   const targets = resolveTargets(opts.positional);
   const names = skillNames(opts.only);
   const cmds = commandFiles();
+  const agents = agentFiles();
   const seen = new Set();
   for (const target of targets) {
-    for (const [label, skillsDest, commandsDest] of destinations(target, opts.scope, home, projectDir)) {
+    for (const [label, skillsDest, commandsDest, agentsDest] of destinations(target, opts.scope, home, projectDir)) {
       const key = skillsDest.toLowerCase();
       if (seen.has(key)) {
         console.log(`${label}: ${skillsDest} (sudah ditulis target sebelumnya, dilewati)`);
@@ -153,6 +161,12 @@ function doInstall(opts) {
             `[${label}/${opts.scope}] command`, opts.dryRun);
         }
       }
+      if (agentsDest) {
+        for (const agent of agents) {
+          copyEntry(agent, path.join(agentsDest, path.basename(agent)),
+            `[${label}/${opts.scope}] agent`, opts.dryRun);
+        }
+      }
     }
   }
   console.log(`\nSelesai: ${names.length} skill -> ${targets.join(", ")} (scope ${opts.scope})` +
@@ -167,7 +181,7 @@ function doUninstall(opts) {
   const names = skillNames([]);
   const seen = new Set();
   for (const target of targets) {
-    for (const [label, skillsDest, commandsDest] of destinations(target, opts.scope, home, projectDir)) {
+    for (const [label, skillsDest, commandsDest, agentsDest] of destinations(target, opts.scope, home, projectDir)) {
       const key = skillsDest.toLowerCase();
       if (seen.has(key)) continue;
       seen.add(key);
@@ -180,6 +194,13 @@ function doUninstall(opts) {
         for (const f of fs.readdirSync(commandsDest).filter((f) => /^noa-.*\.md$/.test(f))) {
           const dst = path.join(commandsDest, f);
           console.log(`${opts.dryRun ? "[dry-run] " : ""}[${label}/${opts.scope}] hapus command: ${dst}`);
+          if (!opts.dryRun) fs.rmSync(dst, { force: true });
+        }
+      }
+      if (agentsDest && fs.existsSync(agentsDest)) {
+        for (const f of fs.readdirSync(agentsDest).filter((f) => /^noa-.*\.md$/.test(f))) {
+          const dst = path.join(agentsDest, f);
+          console.log(`${opts.dryRun ? "[dry-run] " : ""}[${label}/${opts.scope}] hapus agent: ${dst}`);
           if (!opts.dryRun) fs.rmSync(dst, { force: true });
         }
       }

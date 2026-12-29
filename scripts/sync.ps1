@@ -52,3 +52,12 @@ if (Test-Path $CommandsSource) {
     Get-ChildItem $CommandsSource -File | Copy-Item -Destination $CommandsTarget -Recurse -Force
     Write-Host "Synced commands -> $CommandsTarget"
 }
+
+# Sinkronisasi juga .opencode/agents (subagent noa-flow) ke target OpenCode agents
+$AgentsSource = Join-Path (Split-Path $PSScriptRoot -Parent) ".opencode\agents"
+$AgentsTarget = Join-Path $env:USERPROFILE ".config\opencode\agents"
+if (Test-Path $AgentsSource) {
+    New-Item -ItemType Directory -Force $AgentsTarget | Out-Null
+    Get-ChildItem $AgentsSource -File | Copy-Item -Destination $AgentsTarget -Recurse -Force
+    Write-Host "Synced agents -> $AgentsTarget"
+}

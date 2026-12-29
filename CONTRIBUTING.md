@@ -26,6 +26,7 @@ in another.
 | `skills/noa-*/SKILL.md` | The workflow, rules, and self-check of a skill. Source of truth. |
 | `skills/noa-*/templates/`, `skills/noa-*/scripts/` | Templates and bundled scripts belonging to that skill. |
 | `.opencode/commands/noa-*.md` | Slash commands (frontmatter `description` + `$ARGUMENTS` prompt). |
+| `.opencode/agents/noa-*.md` | Subagent definitions (the `noa-flow` pipeline conductor). |
 | `bin/noa.js` | npm CLI behavior (`noa install`/`uninstall`) and the platform destination table. |
 | `scripts/install.py` | The multi-platform Python installer (mirror of `bin/noa.js`). |
 | `scripts/sync.ps1` | PowerShell sync for OpenCode, plus multi-target delegation. |

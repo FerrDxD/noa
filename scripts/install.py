@@ -37,6 +37,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 COMMANDS_DIR = REPO_ROOT / ".opencode" / "commands"
+AGENTS_DIR = REPO_ROOT / ".opencode" / "agents"
 
 # folder skill yang diabaikan saat menyalin
 IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", ".git")
@@ -58,27 +59,37 @@ def command_files():
     return sorted(COMMANDS_DIR.glob("noa-*.md"))
 
 
+def agent_files():
+    if not AGENTS_DIR.is_dir():
+        return []
+    return sorted(AGENTS_DIR.glob("noa-*.md"))
+
+
 def destinations(target, scope, home, project_dir):
-    """Kembalikan daftar (label, skills_dir, commands_dir|None) untuk satu target."""
+    """Kembalikan daftar (label, skills_dir, commands_dir|None, agents_dir|None)."""
     if scope == "global":
         if target == "opencode":
             return [("opencode", home / ".config" / "opencode" / "skills",
-                     home / ".config" / "opencode" / "commands")]
+                     home / ".config" / "opencode" / "commands",
+                     home / ".config" / "opencode" / "agents")]
         if target == "claude":
-            return [("claude", home / ".claude" / "skills", home / ".claude" / "commands")]
+            return [("claude", home / ".claude" / "skills", home / ".claude" / "commands",
+                     home / ".claude" / "agents")]
         if target == "codex":
-            return [("codex", home / ".agents" / "skills", None)]
+            return [("codex", home / ".agents" / "skills", None, None)]
         if target == "antigravity":
-            return [("antigravity", home / ".gemini" / "config" / "skills", None)]
+            return [("antigravity", home / ".gemini" / "config" / "skills", None, None)]
     else:  # project — folder tujuan relatif terhadap project_dir
         if target == "opencode":
             return [("opencode", project_dir / ".opencode" / "skills",
-                     project_dir / ".opencode" / "commands")]
+                     project_dir / ".opencode" / "commands",
+                     project_dir / ".opencode" / "agents")]
         if target == "claude":
             return [("claude", project_dir / ".claude" / "skills",
-                     project_dir / ".claude" / "commands")]
+                     project_dir / ".claude" / "commands",
+                     project_dir / ".claude" / "agents")]
         if target in ("codex", "antigravity"):
-            return [(target, project_dir / ".agents" / "skills", None)]
+            return [(target, project_dir / ".agents" / "skills", None, None)]
     raise ValueError(f"target/scope tidak dikenal: {target}/{scope}")
 
 
@@ -121,11 +132,12 @@ def main():
     project_dir = Path(args.project_dir).expanduser().resolve()
     names = skill_names(args.only)
     cmds = command_files()
+    agents = agent_files()
 
     # Codex & Antigravity project sama-sama menulis ke .agents/skills — sekali saja.
     seen_skill_dirs = set()
     for target in targets:
-        for label, skills_dest, commands_dest in destinations(target, args.scope, home, project_dir):
+        for label, skills_dest, commands_dest, agents_dest in destinations(target, args.scope, home, project_dir):
             key = str(skills_dest).lower()
             if key in seen_skill_dirs:
                 print(f"{label}: {skills_dest} (sudah ditulis target sebelumnya, dilewati)")
@@ -141,6 +153,13 @@ def main():
                     print(f"{'[dry-run] ' if args.dry_run else ''}[{label}/{args.scope}] command: {cmd} -> {dst}")
                     if not args.dry_run:
                         shutil.copy2(cmd, dst)
+            if agents_dest is not None and agents:
+                agents_dest.mkdir(parents=True, exist_ok=True) if not args.dry_run else None
+                for agent in agents:
+                    dst = agents_dest / agent.name
+                    print(f"{'[dry-run] ' if args.dry_run else ''}[{label}/{args.scope}] agent: {agent} -> {dst}")
+                    if not args.dry_run:
+                        shutil.copy2(agent, dst)
 
     print(f"\nSelesai: {len(names)} skill -> target {', '.join(targets)} (scope {args.scope})"
           + (" [dry-run, tidak ada yang ditulis]" if args.dry_run else ""))
