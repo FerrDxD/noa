@@ -1,0 +1,140 @@
+{
+  "files": [
+    {
+      "file": "Argentine1.0.md",
+      "words": 16752,
+      "status": "OK",
+      "structure": {
+        "bab": [
+          {
+            "title": "tanpa heading",
+            "words": 16752,
+            "scenes": 2
+          }
+        ],
+        "scenes": [
+          {
+            "words": 5291
+          },
+          {
+            "words": 11461
+          }
+        ],
+        "total_words": 16752
+      },
+      "audit": {
+        "sha256": "f642bbc5de65a6fbfe827d98bdc53d5ae662fa9801475f553d7860d9e0ca3d9e",
+        "utf8_valid": true,
+        "has_replacement_char": false,
+        "ends_with_newline": true,
+        "numbered_items": [],
+        "duplicate_content": false
+      }
+    },
+    {
+      "file": "Argentine2.0.md",
+      "words": 14558,
+      "status": "OK",
+      "structure": {
+        "bab": [
+          {
+            "title": "tanpa heading",
+            "words": 14558,
+            "scenes": 3
+          }
+        ],
+        "scenes": [
+          {
+            "words": 7646
+          },
+          {
+            "words": 5336
+          },
+          {
+            "words": 1576
+          }
+        ],
+        "total_words": 14558
+      },
+      "audit": {
+        "sha256": "f28ec71a5d48119feb86443e0392a28d7d850f854f8d1867e637019b7c6cf040",
+        "utf8_valid": true,
+        "has_replacement_char": false,
+        "ends_with_newline": true,
+        "numbered_items": [],
+        "duplicate_content": false
+      }
+    },
+    {
+      "file": "Argentine3.0.md",
+      "words": 27709,
+      "status": "OK",
+      "structure": {
+        "bab": [
+          {
+            "title": "tanpa heading",
+            "words": 27709,
+            "scenes": 5
+          }
+        ],
+        "scenes": [
+          {
+            "words": 4084
+          },
+          {
+            "words": 16942
+          },
+          {
+            "words": 925
+          },
+          {
+            "words": 5280
+          },
+          {
+            "words": 478
+          }
+        ],
+        "total_words": 27709
+      },
+      "audit": {
+        "sha256": "8d77a96bf52aef880c99c90626f9cbbd4b188ac13f8dc262e38a10c9bd731faf",
+        "utf8_valid": true,
+        "has_replacement_char": false,
+        "ends_with_newline": true,
+        "numbered_items": [],
+        "duplicate_content": false
+      }
+    }
+  ],
+  "total_words": 59019,
+  "total_files": 3,
+  "read_order": [
+    "Argentine1.0.md",
+    "Argentine2.0.md",
+    "Argentine3.0.md"
+  ],
+  "read_plan": [
+    {
+      "batch": 1,
+      "files": [
+        "Argentine1.0.md"
+      ],
+      "complete": true
+    },
+    {
+      "batch": 2,
+      "files": [
+        "Argentine2.0.md"
+      ],
+      "complete": true
+    },
+    {
+      "batch": 3,
+      "files": [
+        "Argentine3.0.md"
+      ],
+      "complete": true
+    }
+  ],
+  "decisions": []
+}

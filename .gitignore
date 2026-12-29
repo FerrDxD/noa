@@ -1,0 +1,11 @@
+# artefak lokal & cache
+.codegraph/
+__pycache__/
+*.pyc
+node_modules/
+*.tgz
+
+# rahasia & konfigurasi lokal
+.env
+.env.*
+!.env.example
