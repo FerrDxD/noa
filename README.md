@@ -8,6 +8,10 @@ story under canon discipline.
 Every skill uses the open Agent Skills format (`SKILL.md`) and installs into
 OpenCode, Claude Code, Codex, and Antigravity through one shared installer.
 
+<div align="center">
+  <img src="assets/noa-banner.webp" width="100%" alt="NOA — Novel cO-Author" />
+</div>
+
 ## Quick start — any agent
 
 Requires Node.js ≥ 18. Install the package once, then copy the skills to
@@ -121,7 +125,9 @@ Every skill also ships as a slash command in OpenCode/Claude Code:
 
 ## Repository layout
 
-[![Architecture diagram of FerrDxD/noa](https://gitdiagram.com/FerrDxD/noa/diagram.png)](https://gitdiagram.com/FerrDxD/noa?utm_source=readme&utm_medium=picture)
+<div align="center">
+  <img src="assets/noa-diagram.webp" width="100%" alt="NOA architecture diagram" />
+</div>
 
 ```
 skills/noa-*/            the eight skills (SKILL.md + templates/scripts)
@@ -132,6 +138,7 @@ scripts/sync.ps1         PowerShell sync (OpenCode default; -Targets for all pla
 references/              material shared between skills
 evals/                   fixtures, runs, and per-skill impact notes
 docs/                    supporting documentation
+assets/                  README banner and architecture diagram (WebP)
 package.json             npm metadata: version, files, bin
 INSTALL.md               per-platform install guide
 CONTRIBUTING.md          setup, skill authoring rules, versioning, PR checks

@@ -27,6 +27,8 @@
   "files": [
     "skills",
     ".opencode/commands",
+    "assets/noa-banner.webp",
+    "assets/noa-diagram.webp",
     "INSTALL.md",
     "README.md",
     "LICENSE"
