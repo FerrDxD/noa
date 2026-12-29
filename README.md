@@ -64,6 +64,12 @@ Urutan alur naskah: `noa-docs-to-md` (format) → `noa-manuscript-intake` (urut 
 
 ## Sync / install ke agent
 
+```bash
+npm i -g @hypeglk/noa && noa install       # cara resmi (npm)
+```
+
+Alternatif dari clone repo ini:
+
 ```powershell
 .\scripts\sync.ps1                         # khusus OpenCode (perilaku lama)
 .\scripts\sync.ps1 -Targets all            # OpenCode + Claude Code + Codex + Antigravity

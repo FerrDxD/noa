@@ -2,7 +2,17 @@
 
 Skill di repo ini memakai format standar Agent Skills: satu folder per skill berisi `SKILL.md` (frontmatter `name` + `description`). Format yang sama dibaca OpenCode, Claude Code, Codex, dan Antigravity — yang berbeda hanya folder tujuannya. Repo ini sumber kebenaran; installer hanya menyalin, tidak memindah.
 
-## Cara install
+## Cara install (resmi, via npm)
+
+```bash
+npm i -g @hypeglk/noa
+noa install                 # semua platform, global
+noa install claude codex    # platform tertentu saja
+noa install --scope project # di dalam proyek saat ini
+noa uninstall               # bersihkan yang tersalin
+```
+
+## Cara install (manual, dari clone repo ini)
 
 ```bash
 # semua platform, global (folder home pengguna)

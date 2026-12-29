@@ -1,0 +1,40 @@
+{
+  "name": "@hypeglk/noa",
+  "version": "0.1.0",
+  "description": "NOA - Novel cO-Author: agent skills for co-writing novels (session state, character design, dialogue, manuscript intake) for OpenCode, Claude Code, Codex, and Antigravity.",
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "opencode",
+    "novel",
+    "fiction",
+    "co-author"
+  ],
+  "homepage": "https://github.com/FerrDxD/noa#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FerrDxD/noa.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FerrDxD/noa/issues"
+  },
+  "license": "MIT",
+  "bin": {
+    "noa": "./bin/noa.js"
+  },
+  "files": [
+    "skills",
+    ".opencode/commands",
+    "INSTALL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
