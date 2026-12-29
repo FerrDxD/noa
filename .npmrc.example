@@ -1,0 +1,7 @@
+# Salin ke .npmrc (file itu sudah di-gitignore) lalu publish memakai
+# granular token yang dibaca dari environment variable NPM_TOKEN.
+# Token asli tidak pernah tertulis di file mana pun di repo.
+#
+#   Copy-Item .npmrc.example .npmrc
+#   npm publish --access public
+//registry.npmjs.org/:_authToken=${NPM_TOKEN}

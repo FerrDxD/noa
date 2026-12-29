@@ -65,7 +65,7 @@ Urutan alur naskah: `noa-docs-to-md` (format) → `noa-manuscript-intake` (urut 
 ## Sync / install ke agent
 
 ```bash
-npm i -g @hypeglk/noa && noa install       # cara resmi (npm)
+npm i -g @ferrdxd/noa && noa install       # cara resmi (npm)
 ```
 
 Alternatif dari clone repo ini:

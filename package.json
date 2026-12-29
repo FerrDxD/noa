@@ -1,5 +1,5 @@
 {
-  "name": "@hypeglk/noa",
+  "name": "@ferrdxd/noa",
   "version": "0.1.0",
   "description": "NOA - Novel cO-Author: agent skills for co-writing novels (session state, character design, dialogue, manuscript intake) for OpenCode, Claude Code, Codex, and Antigravity.",
   "keywords": [
@@ -22,7 +22,7 @@
   },
   "license": "MIT",
   "bin": {
-    "noa": "./bin/noa.js"
+    "noa": "bin/noa.js"
   },
   "files": [
     "skills",

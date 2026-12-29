@@ -5,7 +5,7 @@ Skill di repo ini memakai format standar Agent Skills: satu folder per skill ber
 ## Cara install (resmi, via npm)
 
 ```bash
-npm i -g @hypeglk/noa
+npm i -g @ferrdxd/noa
 noa install                 # semua platform, global
 noa install claude codex    # platform tertentu saja
 noa install --scope project # di dalam proyek saat ini
